@@ -27,10 +27,15 @@ parts that make AI work outside a notebook: evaluation, observability, failure h
 | [**enterprise-rag-platform**](https://github.com/SaketOdin/enterprise-rag-platform) | Multi-tenant retrieval-augmented generation service | Hybrid search (pgvector HNSW + Postgres full-text, fused with RRF) · Redis Streams ingestion with retries & DLQ · Row-Level Security per tenant · SSE streaming answers with citations · eval harness (Hit@k, MRR, answer accuracy) gating CI |
 | [**agent-workflow-platform**](https://github.com/SaketOdin/agent-workflow-platform) | Tool-using AI agents you can trust in production | Hand-written Claude tool-use loop · human approval gates for risky tools · checkpointing & resume · idempotency keys · per-run token/cost budgets · live trace streaming · task-success evals |
 | [**llm-gateway**](https://github.com/SaketOdin/llm-gateway) | A single API in front of multiple LLM providers | Routing & automatic failover · response caching · Redis token-bucket rate limits · per-key cost accounting · Prometheus metrics · load-tested (numbers and method in the repo's `docs/BENCHMARKS.md`) |
+| [**llm-eval-platform**](https://github.com/SaketOdin/llm-eval-platform) | "How do you know your AI app works and didn't get worse?" | Content-hashed datasets · deterministic, retrieval and LLM-as-judge graders (position-swapped pairwise, Cohen's kappa calibration) · bootstrap CIs and McNemar tests so a CI gate fails only on *real* regressions · result caching · Message Batches path |
+| [**mcp-knowledge-server**](https://github.com/SaketOdin/mcp-knowledge-server) | Model Context Protocol server giving AI clients safe access to company data | Hybrid doc search with citations · read-only SQL behind three layers of guards · OAuth/JWT bearer auth with per-tenant isolation · per-client rate limits · JSON audit log of every tool call · prompt-injection hygiene |
+| [**finetune-serving-lab**](https://github.com/SaketOdin/finetune-serving-lab) | Fine-tune a small open model vs. calling a frontier API | LoRA/QLoRA fine-tune for ticket-to-JSON extraction · leakage-safe template-held-out splits · vLLM (GPU) and micro-batching FastAPI (CPU) serving · field-level evals vs. Claude and a regex baseline · cost break-even calculator |
+| [**india-stock-research-agent**](https://github.com/SaketOdin/india-stock-research-agent) | Agent that writes cited research notes on NSE/BSE stocks (research only, not advice) | Financial metrics computed in code, not by the LLM · every number in a note verified against the tool result it cites · advice-seeking requests redirected to facts · background batch jobs with resumable SSE progress |
+| [**ai-portfolio-demo**](https://github.com/SaketOdin/ai-portfolio-demo) | Clickable Next.js front end over the RAG, gateway and agent services | Streaming RAG chat with citations · gateway playground · human-in-the-loop agent approvals · server-side BFF keeps keys off the browser · zero-cost demo mode |
 
-Each repo includes architecture docs with diagrams, ADRs (design decisions and trade-offs), Docker + Kubernetes
-manifests, and CI that runs lint, type checks, unit tests, integration tests against real Postgres/Redis, and an
-evaluation gate.
+Each repo includes architecture docs with diagrams, ADRs (design decisions and trade-offs), Dockerfiles and
+Kubernetes manifests, and CI that runs lint, type checks, tests and an evaluation gate (plus integration tests
+against real Postgres/Redis where the project uses them).
 
 ## 🧭 How I approach AI systems
 
@@ -51,10 +56,10 @@ plus agent experiments in [FinanceAgent](https://github.com/SaketOdin/FinanceAge
 
 ## 🛠️ Toolbox
 
-**LLMs:** Claude API (tool use, streaming, prompt caching, structured outputs), RAG, agents, LLM evaluation<br>
-**Backend:** Python, FastAPI, asyncio, Pydantic, PostgreSQL / pgvector, Redis (Streams, Lua)<br>
+**LLMs:** Claude API (tool use, streaming, prompt caching, structured outputs, batches), RAG, agents, MCP, LLM evaluation & LLM-as-judge<br>
+**Backend:** Python, TypeScript, Next.js, FastAPI, asyncio, Pydantic, PostgreSQL / pgvector, Redis (Streams, Lua)<br>
 **Platform:** Docker, Kubernetes (HPA, PDB), GitHub Actions, Prometheus, OpenTelemetry, structlog<br>
-**ML:** scikit-learn, pandas, CNNs / deep learning, Jupyter
+**ML:** PyTorch, Hugging Face transformers + PEFT (LoRA/QLoRA), vLLM, scikit-learn, pandas, CNNs
 
 ## 📫 Contact
 
