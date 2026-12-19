@@ -34,7 +34,7 @@ saket = {
 
 ## 🗺️ The platform at a glance
 
-Eight projects that fit together like one AI platform: applications, the infrastructure under them, and the
+Nine projects that fit together like one AI platform: applications, the infrastructure under them, and the
 tooling that proves they work.
 
 ```mermaid
@@ -50,13 +50,15 @@ flowchart LR
     MCPC([💬 Claude Desktop / Code]) --> MCP[🔌 mcp-knowledge-server]
     EVAL[🧪 llm-eval-platform] -. nightly eval suite .-> RAG
     FT[🎯 finetune-serving-lab] -. quality / cost benchmark .-> C
+    BENCH[⚖️ agent-frameworks-benchmark] --> C
+    BENCH -. scored with .-> EVAL
 
     classDef app fill:#FDF1EC,stroke:#D97757,color:#222;
     classDef infra fill:#EEF3FD,stroke:#326CE5,color:#222;
     classDef qa fill:#EEF8EF,stroke:#0E8A16,color:#222;
     class DEMO,RAG,AGENT,STOCK app;
     class GW,MCP infra;
-    class EVAL,FT qa;
+    class EVAL,FT,BENCH qa;
 ```
 
 ---
@@ -188,11 +190,27 @@ Fine-tune a small open model, or call a frontier API?
 
 </td>
 </tr>
+<tr>
+<td colspan="2" valign="top">
+
+#### [⚖️ agent-frameworks-benchmark](https://github.com/SaketOdin/agent-frameworks-benchmark)
+*"Should you use an agent framework, and which one?"* One customer-support agent, with refunds that need human
+approval, built **six ways** and scored on the same cases.
+
+- **Raw Claude SDK** vs. **LangGraph** · **LangChain** · **CrewAI** · **Google ADK** · **Microsoft Agent Framework**
+- One shared interface, toolset, test-case set and scorer, so the comparison is fair
+- Tricky cases: refunds over the policy limit, rejected approvals, prompt injection in tickets and help docs
+- Each framework in its own environment and CI job · documented findings on where each framework fought back
+
+`LangGraph` `LangChain` `CrewAI` `Google ADK` `Microsoft Agent Framework` `Claude`
+
+</td>
+</tr>
 </table>
 
-> Every repo ships with **architecture docs + diagrams, ADRs** (decisions and trade-offs), **Docker + Kubernetes**
-> manifests, and **CI** running lint, strict type checks, tests and an evaluation gate, plus integration tests
-> against real Postgres/Redis where a project uses them.
+> Every repo ships with **architecture docs + diagrams, ADRs** (decisions and trade-offs), a **Dockerfile**, and
+> **CI** running lint, strict type checks, tests and an evaluation gate. The backend services add **Kubernetes**
+> manifests and integration tests against real Postgres/Redis where they use them.
 
 ---
 
@@ -217,6 +235,7 @@ Fine-tune a small open model, or call a frontier API?
 | Area | Tools |
 |---|---|
 | **LLMs** | Claude API (tool use, streaming, prompt caching, structured outputs, batches) · RAG · agents · MCP · LLM-as-judge evals |
+| **Agent frameworks** | LangGraph · LangChain · CrewAI · Google ADK · Microsoft Agent Framework |
 | **Backend** | Python · asyncio · FastAPI · Pydantic · TypeScript · Next.js · PostgreSQL / pgvector · Redis (Streams, Lua) |
 | **Platform** | Docker · Kubernetes (HPA, PDB) · GitHub Actions · Prometheus · OpenTelemetry · structlog |
 | **ML** | PyTorch · Hugging Face transformers + PEFT (LoRA / QLoRA) · vLLM · scikit-learn · pandas · CNNs |
