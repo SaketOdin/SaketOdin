@@ -26,7 +26,7 @@ saket = {
     "focus":      ["RAG", "AI agents", "LLM infrastructure", "evaluation", "fine-tuning"],
     "stack":      ["Python", "FastAPI", "Claude API", "Postgres + pgvector", "Redis", "Kubernetes", "Next.js"],
     "principles": ["measure before claiming", "deterministic where possible", "design for failure"],
-    "open_to":    "AI / LLM engineering roles",  # TODO(Saket): adjust
+    "open_to":    "AI / LLM engineering roles",
 }
 ```
 
