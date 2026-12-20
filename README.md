@@ -34,7 +34,7 @@ saket = {
 
 ## 🗺️ The platform at a glance
 
-Twelve projects that fit together like one AI platform: applications, the infrastructure under them, and the
+Fourteen projects that fit together like one AI platform: applications, the infrastructure under them, and the
 tooling that proves they work.
 
 ```mermaid
@@ -55,13 +55,17 @@ flowchart LR
     FT[🎯 finetune-serving-lab] -. quality / cost benchmark .-> C
     BENCH[⚖️ agent-frameworks-benchmark] --> C
     BENCH -. scored with .-> EVAL
+    GUARD[🛡️ llm-guardrails-redteam] -. red-team attacks .-> RAG
+    GUARD -. red-team attacks .-> ARAG
+    GUARD -. red-team attacks .-> AGENT
+    FRAUD[💳 fraud-detection-mlops<br/>LightGBM + MLflow] --> MLF[(📦 Model registry)]
 
     classDef app fill:#FDF1EC,stroke:#D97757,color:#222;
     classDef infra fill:#EEF3FD,stroke:#326CE5,color:#222;
     classDef qa fill:#EEF8EF,stroke:#0E8A16,color:#222;
     class DEMO,RAG,AGENT,STOCK,ARAG,DAA,SAAS app;
-    class GW,MCP infra;
-    class EVAL,FT,BENCH qa;
+    class GW,MCP,GUARD infra;
+    class EVAL,FT,BENCH,FRAUD qa;
 ```
 
 ---
@@ -204,6 +208,23 @@ Model Context Protocol server giving AI clients safe access to company data.
 
 </td>
 </tr>
+<tr>
+<td colspan="2" valign="top">
+
+#### [🛡️ llm-guardrails-redteam](https://github.com/SaketOdin/llm-guardrails-redteam)
+*"Is your LLM app safe, and can you prove it?"* A guard service in front of any LLM app, plus an automated
+red-team harness that measures how many attacks get through.
+
+- **Detectors:** prompt injection (incl. homoglyph / zero-width / base64 tricks and poisoned documents) · PII with
+  checksum validation (cards, IBAN, Aadhaar, PAN) · secret leakage · system-prompt leaks via canary tokens
+- **Policy engine** (YAML, per tenant): block · redact · flag · allow · audit log · Claude-as-judge only for ambiguous cases
+- **Red-team harness:** 736 attacks across 8 categories, guarded vs. unguarded, plus a benign set to catch over-blocking
+- **CI gates** on attack success rate and false-positive rate · HTML reports
+
+`FastAPI` `Claude` `Red teaming` `Prometheus` `K8s`
+
+</td>
+</tr>
 </table>
 
 ### 🧪 Evaluation & models
@@ -253,6 +274,21 @@ approval, built **six ways** and scored on the same cases.
 
 </td>
 </tr>
+<tr>
+<td colspan="2" valign="top">
+
+#### [💳 fraud-detection-mlops](https://github.com/SaketOdin/fraud-detection-mlops)
+Classic ML in production, end to end: card-fraud detection from features to monitored, retrained models.
+
+- **Point-in-time features** (velocity, geo jumps, merchant risk) with a test proving no future data leaks · offline/online parity
+- **LightGBM** vs. logistic baseline · Optuna · calibration error tracked · **alert thresholds chosen by expected dollar cost**
+- **MLflow registry** with a coded champion/challenger promotion gate · FastAPI scoring with **shadow mode**
+- **Drift monitoring** (PSI, recall decay with label delay) → retrain → re-gate, all in one reproducible demo
+
+`scikit-learn` `LightGBM` `Optuna` `MLflow` `DuckDB` `FastAPI` `K8s`
+
+</td>
+</tr>
 </table>
 
 > Every repo ships with **architecture docs + diagrams, ADRs** (decisions and trade-offs), a **Dockerfile**, and
@@ -285,7 +321,9 @@ approval, built **six ways** and scored on the same cases.
 | **Agent frameworks** | LangGraph · LangChain · CrewAI · Google ADK · Microsoft Agent Framework |
 | **Backend** | Python · asyncio · FastAPI · Pydantic · TypeScript · Next.js · PostgreSQL / pgvector · Redis (Streams, Lua) |
 | **Platform** | Docker · Kubernetes (HPA, PDB) · GitHub Actions · Prometheus · OpenTelemetry · structlog |
-| **ML** | PyTorch · Hugging Face transformers + PEFT (LoRA / QLoRA) · vLLM · scikit-learn · pandas · CNNs |
+| **ML** | PyTorch · Hugging Face transformers + PEFT (LoRA / QLoRA) · vLLM · scikit-learn · LightGBM · Optuna · pandas · CNNs |
+| **MLOps** | MLflow (tracking + registry) · champion/challenger gates · shadow deployment · drift monitoring (PSI) |
+| **AI safety** | Prompt-injection & PII guardrails · red-team harnesses · canary tokens · audit logging |
 
 ---
 
