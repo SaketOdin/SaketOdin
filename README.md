@@ -34,7 +34,7 @@ saket = {
 
 ## 🗺️ The platform at a glance
 
-Nine projects that fit together like one AI platform: applications, the infrastructure under them, and the
+Twelve projects that fit together like one AI platform: applications, the infrastructure under them, and the
 tooling that proves they work.
 
 ```mermaid
@@ -47,6 +47,9 @@ flowchart LR
     RAG --> C[(🧠 Claude)]
     AGENT --> C
     STOCK[📈 india-stock-research-agent] --> C
+    ARAG[🔎 agentic-rag-assistant] --> C
+    DAA[📊 ai-data-analyst-agent] --> C
+    SAAS[💳 ai-code-review-saas<br/>Next.js + FastAPI] --> C
     MCPC([💬 Claude Desktop / Code]) --> MCP[🔌 mcp-knowledge-server]
     EVAL[🧪 llm-eval-platform] -. nightly eval suite .-> RAG
     FT[🎯 finetune-serving-lab] -. quality / cost benchmark .-> C
@@ -56,7 +59,7 @@ flowchart LR
     classDef app fill:#FDF1EC,stroke:#D97757,color:#222;
     classDef infra fill:#EEF3FD,stroke:#326CE5,color:#222;
     classDef qa fill:#EEF8EF,stroke:#0E8A16,color:#222;
-    class DEMO,RAG,AGENT,STOCK app;
+    class DEMO,RAG,AGENT,STOCK,ARAG,DAA,SAAS app;
     class GW,MCP infra;
     class EVAL,FT,BENCH qa;
 ```
@@ -121,6 +124,50 @@ A clickable front end over the RAG, gateway and agent services.
 - **BFF** keeps API keys server-side · zero-cost **demo mode**
 
 `Next.js` `TypeScript` `Tailwind` `Playwright`
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+#### [🔎 agentic-rag-assistant](https://github.com/SaketOdin/agentic-rag-assistant)
+Knowledge assistant that decides where to look, and checks itself.
+
+- Claude picks tools: **vector search · web search · internal APIs**
+- **Re-queries** when evidence is weak · step and cost budgets
+- **Verifies every claim** against its cited source; says "not found" instead of guessing
+- Document-level access control · citation & faithfulness evals
+
+`Claude` `pgvector` `BM25` `FastAPI` `SSE`
+
+</td>
+<td width="50%" valign="top">
+
+#### [📊 ai-data-analyst-agent](https://github.com/SaketOdin/ai-data-analyst-agent)
+Ask a CSV or a database questions in plain English.
+
+- Claude writes **SQL, Python and charts** in a planned, bounded loop
+- **Read-only SQL guard** (sqlglot) · sandboxed Python with timeouts
+- **Every number re-checked in code** with an independent query
+- DuckDB / SQLite / Postgres · Vega-Lite charts · full run traces
+
+`Claude` `DuckDB` `pandas` `sqlglot` `FastAPI`
+
+</td>
+</tr>
+<tr>
+<td colspan="2" valign="top">
+
+#### [💳 ai-code-review-saas](https://github.com/SaketOdin/ai-code-review-saas)
+A complete GenAI SaaS product: paste a diff or a GitHub PR, get a **streaming AI code review** with
+severity-ranked findings tied to file and line.
+
+- **Auth:** argon2id passwords · JWT with rotating refresh tokens · httpOnly cookies + CSRF · orgs and roles
+- **Billing:** Free / Pro / Team plans · **atomic quota enforcement** · Stripe test-mode checkout with **idempotent webhooks**
+- **Platform:** per-plan rate limits · SSE streaming · tenant-isolation tests · audit log · Alembic migrations
+- Runs end to end in **demo mode** with no API keys
+
+`Next.js` `FastAPI` `Postgres` `pgvector` `Redis` `Stripe` `Claude`
 
 </td>
 </tr>
