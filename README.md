@@ -34,7 +34,7 @@ saket = {
 
 ## 🗺️ The platform at a glance
 
-Fourteen projects that fit together like one AI platform: applications, the infrastructure under them, and the
+Twenty projects that fit together like one AI platform: applications, the infrastructure under them, and the
 tooling that proves they work.
 
 ```mermaid
@@ -59,13 +59,20 @@ flowchart LR
     GUARD -. red-team attacks .-> ARAG
     GUARD -. red-team attacks .-> AGENT
     FRAUD[💳 fraud-detection-mlops<br/>LightGBM + MLflow] --> MLF[(📦 Model registry)]
+    MEM[🧠 agent-memory-layer] --> C
+    AIOPS[🚨 aiops-incident-copilot] --> C
+    GRAPH[🕸️ graphrag-knowledge-graph<br/>Neo4j] --> C
+    GRAPH -. compared against .-> ARAG
+    RECS[🎬 llm-recsys-reranker] --> C
+    FCST[📦 demand-forecasting<br/>Chronos vs LightGBM]
+    LIO[⚡ llm-inference-optimization-lab] -. benchmarks .-> OSS[(🔓 Open models)]
 
     classDef app fill:#FDF1EC,stroke:#D97757,color:#222;
     classDef infra fill:#EEF3FD,stroke:#326CE5,color:#222;
     classDef qa fill:#EEF8EF,stroke:#0E8A16,color:#222;
-    class DEMO,RAG,AGENT,STOCK,ARAG,DAA,SAAS app;
-    class GW,MCP,GUARD infra;
-    class EVAL,FT,BENCH,FRAUD qa;
+    class DEMO,RAG,AGENT,STOCK,ARAG,DAA,SAAS,MEM,AIOPS,GRAPH app;
+    class GW,MCP,GUARD,LIO infra;
+    class EVAL,FT,BENCH,FRAUD,RECS,FCST qa;
 ```
 
 ---
@@ -175,6 +182,49 @@ severity-ranked findings tied to file and line.
 
 </td>
 </tr>
+<tr>
+<td width="50%" valign="top">
+
+#### [🧠 agent-memory-layer](https://github.com/SaketOdin/agent-memory-layer)
+Long-term memory for AI assistants, across conversations.
+
+- Extracts facts and preferences · **supersedes outdated facts but keeps their history**
+- Hybrid retrieval (vector + keyword + recency + importance) inside a token budget
+- **Privacy:** per-user isolation, PII tagging, hard delete with tombstones, audit log
+- Multi-session benchmark vs. no-memory, full-history and naive-vector baselines
+
+`Claude` `pgvector` `FastAPI` `Python SDK`
+
+</td>
+<td width="50%" valign="top">
+
+#### [🚨 aiops-incident-copilot](https://github.com/SaketOdin/aiops-incident-copilot)
+An AI on-call engineer that investigates, but never acts without approval.
+
+- Read-only tools over logs, metrics, deploys and runbooks · **evidence-linked root-cause hypotheses**
+- Remediation only after **human approval**, with policy + blast-radius checks re-run before execution
+- Hash-chained audit log · auto-generated postmortems
+- Scored on replayed incidents, including an adversarial run: **0 unsafe actions executed**
+
+`Claude` `FastAPI` `SSE` `Prometheus` `K8s`
+
+</td>
+</tr>
+<tr>
+<td colspan="2" valign="top">
+
+#### [🕸️ graphrag-knowledge-graph](https://github.com/SaketOdin/graphrag-knowledge-graph)
+*"When does a knowledge graph beat vector search, and when doesn't it?"*
+
+- Schema-first entity & relation extraction · entity resolution · provenance on every edge
+- **Neo4j** or in-memory graph · validated query templates (no raw LLM-written Cypher) · community summaries
+- Multi-hop answers with **path citations** · hybrid graph + vector mode
+- Honest evaluation of vector vs. graph vs. hybrid by question type, **including where vector wins**
+
+`Claude` `Neo4j` `networkx` `FastAPI`
+
+</td>
+</tr>
 </table>
 
 ### 🏗️ LLM infrastructure
@@ -225,9 +275,24 @@ red-team harness that measures how many attacks get through.
 
 </td>
 </tr>
+<tr>
+<td colspan="2" valign="top">
+
+#### [⚡ llm-inference-optimization-lab](https://github.com/SaketOdin/llm-inference-optimization-lab)
+*"How much faster and cheaper can you make an open model, and what does it cost in quality?"*
+
+- Reproducible benchmarks: **quantization** (fp32 / bf16 / int8), **prefix caching**, **speculative decoding**, batching, context length
+- Quality measured alongside speed (perplexity + task accuracy), with hardware recorded in every report
+- Real findings, e.g. dynamic int8 broke the model while weight-only int8 was near-lossless; speculative decoding only helped on copy-heavy prompts
+- Cost-per-token model · GPU paths (vLLM, 4-bit) implemented and clearly marked as not yet run
+
+`PyTorch` `transformers` `llama.cpp` `vLLM` `FastAPI`
+
+</td>
+</tr>
 </table>
 
-### 🧪 Evaluation & models
+### 🧪 Evaluation & ML systems
 
 <table>
 <tr>
@@ -289,11 +354,40 @@ Classic ML in production, end to end: card-fraud detection from features to moni
 
 </td>
 </tr>
+<tr>
+<td width="50%" valign="top">
+
+#### [🎬 llm-recsys-reranker](https://github.com/SaketOdin/llm-recsys-reranker)
+A multi-stage recommender where the LLM is the last step, not the whole system.
+
+- Candidates from **ALS + two-tower embeddings** with a FAISS index
+- **LightGBM LambdaRank** ranker · Claude reranks the top-K for intent and diversity, constrained to real candidates
+- NDCG / recall / coverage / diversity on **MovieLens** · cold-start handling · interleaving A/B simulation
+- Per-stage latency and cost budgets with automatic fallback
+
+`PyTorch` `FAISS` `LightGBM` `Claude` `FastAPI`
+
+</td>
+<td width="50%" valign="top">
+
+#### [📦 demand-forecasting-foundation-models](https://github.com/SaketOdin/demand-forecasting-foundation-models)
+Zero-shot forecasting foundation model vs. classic ML, on the same backtest.
+
+- **Chronos-Bolt** (zero-shot) vs. **LightGBM**, ETS and seasonal-naive
+- Rolling-origin backtests · probabilistic forecasts · hierarchical reconciliation
+- Promotions, Indian festivals, stockouts and cold-start SKUs · **inventory-cost** evaluation
+- Shows where the foundation model loses (promo and festival days) as well as where it competes
+
+`Chronos` `LightGBM` `statsforecast` `FastAPI`
+
+</td>
+</tr>
 </table>
 
-> Every repo ships with **architecture docs + diagrams, ADRs** (decisions and trade-offs), a **Dockerfile**, and
-> **CI** running lint, strict type checks, tests and an evaluation gate. The backend services add **Kubernetes**
-> manifests and integration tests against real Postgres/Redis where they use them.
+> Every repo ships with **architecture docs + diagrams, ADRs** (decisions and trade-offs), a **Dockerfile**, a
+> **dev container** (runs locally or in GitHub Codespaces), and **CI** running lint, strict type checks, tests and an
+> evaluation gate. The backend services add **Kubernetes** manifests and integration tests against real
+> Postgres / Redis / Neo4j where they use them.
 
 ---
 
@@ -319,9 +413,9 @@ Classic ML in production, end to end: card-fraud detection from features to moni
 |---|---|
 | **LLMs** | Claude API (tool use, streaming, prompt caching, structured outputs, batches) · RAG · agents · MCP · LLM-as-judge evals |
 | **Agent frameworks** | LangGraph · LangChain · CrewAI · Google ADK · Microsoft Agent Framework |
-| **Backend** | Python · asyncio · FastAPI · Pydantic · TypeScript · Next.js · PostgreSQL / pgvector · Redis (Streams, Lua) |
+| **Backend** | Python · asyncio · FastAPI · Pydantic · TypeScript · Next.js · PostgreSQL / pgvector · Redis (Streams, Lua) · Neo4j |
 | **Platform** | Docker · Kubernetes (HPA, PDB) · GitHub Actions · Prometheus · OpenTelemetry · structlog |
-| **ML** | PyTorch · Hugging Face transformers + PEFT (LoRA / QLoRA) · vLLM · scikit-learn · LightGBM · Optuna · pandas · CNNs |
+| **ML** | PyTorch · Hugging Face transformers + PEFT (LoRA / QLoRA) · vLLM · scikit-learn · LightGBM · Optuna · FAISS · Chronos · pandas · CNNs |
 | **MLOps** | MLflow (tracking + registry) · champion/challenger gates · shadow deployment · drift monitoring (PSI) |
 | **AI safety** | Prompt-injection & PII guardrails · red-team harnesses · canary tokens · audit logging |
 
