@@ -234,12 +234,9 @@ Classic ML in production: card-fraud detection from features to monitored, retra
 
 ## 📫 Let's connect
 
-<!-- TODO(Saket): uncomment and fill in the links you want public
 <p>
-  <a href="https://www.linkedin.com/in/YOUR-HANDLE"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" /></a>
-  <a href="mailto:YOUR-EMAIL"><img src="https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white" /></a>
+  <a href="https://www.linkedin.com/in/saket-gupta-11739523/"><img src="https://img.shields.io/badge/LinkedIn-Saket%20Gupta-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" /></a>
 </p>
--->
 
 Open to conversations about **AI / ML engineering roles**: RAG, agents, evaluation, safety and ML in production.
 
