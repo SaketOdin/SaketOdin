@@ -3,7 +3,7 @@
 # Hi, I'm Saket 👋
 
 <a href="https://github.com/SaketOdin">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&pause=1200&color=D97757&center=true&vCenter=true&width=680&lines=AI+Engineer+%C2%B7+LLM+Systems+%C2%B7+ML+in+production;RAG+and+agents+that+cite+and+verify;Guardrails+and+evals+that+catch+real+failures;Classic+ML+%2B+MLOps%2C+end+to+end;From+notebook+to+production" alt="Typing intro" />
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&pause=1200&color=D97757&center=true&vCenter=true&width=680&lines=Technical+Architect+%C2%B7+Hands-on+AI;RAG+and+agents+that+cite+and+verify;Guardrails+and+evals+that+catch+real+failures;Classic+ML+%2B+MLOps%2C+end+to+end;From+notebook+to+production" alt="Typing intro" />
 </a>
 
 <p>
@@ -15,11 +15,14 @@
 
 </div>
 
-<!-- TODO(Saket): replace this paragraph with 2-3 lines in your own words:
-     current role, years of experience, domain (e.g. finance), and the AI role you're looking for. -->
-I build **production-minded AI systems**: retrieval that cites its sources, agents that ask before they act,
-guardrails that are measured rather than assumed, and classic ML that is monitored and retrained. I care about
-the parts that make AI work *outside* a notebook: **evaluation, failure handling, security and cost.**
+I'm a **Senior Manager – Technical Architect at Duck Creek Technologies** with **14+ years** building enterprise
+insurance platforms on .NET and Azure. I'm now focused on **AI and LLM systems**. I hold an **Executive PG in Machine
+Learning & AI from IIIT Bangalore** and Microsoft's **Azure Developer Associate** and **DevOps Engineer Expert**
+certifications, and I won Duck Creek's **Hatch-A-Thon 2022**.
+
+These projects are how I bring an architect's discipline to AI: retrieval that cites its sources, agents that ask
+before they act, and evaluation, security and cost designed in from the start. I'm looking for **Technical Architect
+roles with hands-on AI**: designing the system *and* building it.
 
 ```python
 saket = {
@@ -27,7 +30,8 @@ saket = {
     "ml_systems":  ["fraud detection", "recommenders", "forecasting", "fine-tuning", "inference optimization"],
     "stack":       ["Python", "FastAPI", "Claude API", "Postgres + pgvector", "Redis", "Neo4j", "Kubernetes", "Next.js"],
     "principles":  ["measure before claiming", "deterministic where possible", "design for failure"],
-    "open_to":     "AI / ML engineering roles",
+    "experience":  "14+ years · enterprise insurance (InsurTech)",
+    "open_to":     "Technical Architect roles with hands-on AI",
 }
 ```
 
@@ -238,7 +242,7 @@ Classic ML in production: card-fraud detection from features to monitored, retra
   <a href="https://www.linkedin.com/in/saket-gupta-11739523/"><img src="https://img.shields.io/badge/LinkedIn-Saket%20Gupta-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" /></a>
 </p>
 
-Open to conversations about **AI / ML engineering roles**: RAG, agents, evaluation, safety and ML in production.
+Open to **Technical Architect roles with hands-on AI**: RAG, agents, evaluation, safety and ML in production.
 
 <sub>Projects in this profile were built with AI assistance (Claude). Design choices, trade-offs and the parts I'd
 change are written up in each repo's docs.</sub>
