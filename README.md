@@ -244,5 +244,4 @@ Classic ML in production: card-fraud detection from features to monitored, retra
 
 Open to **Technical Architect roles with hands-on AI**: RAG, agents, evaluation, safety and ML in production.
 
-<sub>Every project here was designed and directed by me; the code was largely written with an AI
-pair-programmer. Design choices, trade-offs and the parts I'd change are written up in each repo's docs.</sub>
+<sub>Design choices, trade-offs and the parts I'd change are written up in each repo's docs.</sub>
