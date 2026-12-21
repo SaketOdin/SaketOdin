@@ -35,58 +35,22 @@ saket = {
 
 ## 🗺️ Portfolio at a glance
 
-**20 projects**, each with architecture docs, ADRs, tests, an evaluation gate in CI, a Dockerfile and a dev
-container that runs locally or in GitHub Codespaces.
+**Every stage of a production AI system, built end to end.** 20 projects, one for each hard part.
 
-```mermaid
-flowchart LR
-    U([👤 User]) --> DEMO[🖥️ ai-portfolio-demo]
-    DEMO --> APPS
+| 🔎 **Retrieve** | 🤖 **Act** | 🚀 **Serve & ship** | 🛡️ **Evaluate & secure** | 📈 **ML & models** |
+|:---|:---|:---|:---|:---|
+| [Enterprise RAG](https://github.com/SaketOdin/enterprise-rag-platform) | [Agent workflows](https://github.com/SaketOdin/agent-workflow-platform) | [LLM gateway](https://github.com/SaketOdin/llm-gateway) | [Eval platform](https://github.com/SaketOdin/llm-eval-platform) | [Fraud MLOps](https://github.com/SaketOdin/fraud-detection-mlops) |
+| [Agentic RAG](https://github.com/SaketOdin/agentic-rag-assistant) | [Data analyst agent](https://github.com/SaketOdin/ai-data-analyst-agent) | [MCP server](https://github.com/SaketOdin/mcp-knowledge-server) | [Guardrails & red team](https://github.com/SaketOdin/llm-guardrails-redteam) | [Recommender](https://github.com/SaketOdin/llm-recsys-reranker) |
+| [GraphRAG](https://github.com/SaketOdin/graphrag-knowledge-graph) | [AIOps copilot](https://github.com/SaketOdin/aiops-incident-copilot) | [Inference lab](https://github.com/SaketOdin/llm-inference-optimization-lab) | [Frameworks benchmark](https://github.com/SaketOdin/agent-frameworks-benchmark) | [Forecasting](https://github.com/SaketOdin/demand-forecasting-foundation-models) |
+| [Agent memory](https://github.com/SaketOdin/agent-memory-layer) | [Stock research agent](https://github.com/SaketOdin/india-stock-research-agent) | [Code-review SaaS](https://github.com/SaketOdin/ai-code-review-saas) |  | [Fine-tune & serve](https://github.com/SaketOdin/finetune-serving-lab) |
+|  |  | [Portfolio demo](https://github.com/SaketOdin/ai-portfolio-demo) |  |  |
 
-    subgraph APPS["🧩 LLM applications"]
-        RAG[enterprise-rag-platform]
-        ARAG[agentic-rag-assistant]
-        GRAPH[graphrag-knowledge-graph]
-        AGENT[agent-workflow-platform]
-        DAA[ai-data-analyst-agent]
-        AIOPS[aiops-incident-copilot]
-        MEM[agent-memory-layer]
-        SAAS[ai-code-review-saas]
-        STOCK[india-stock-research-agent]
-    end
-
-    subgraph INFRA["🏗️ LLM infrastructure"]
-        GW[llm-gateway]
-        MCP[mcp-knowledge-server]
-        LIO[llm-inference-optimization-lab]
-    end
-
-    subgraph QA["🛡️ Quality & safety"]
-        EVAL[llm-eval-platform]
-        GUARD[llm-guardrails-redteam]
-        BENCH[agent-frameworks-benchmark]
-    end
-
-    subgraph ML["📈 ML systems"]
-        FRAUD[fraud-detection-mlops]
-        RECS[llm-recsys-reranker]
-        FCST[demand-forecasting-foundation-models]
-        FT[finetune-serving-lab]
-    end
-
-    APPS --> INFRA --> LLM[(🧠 Claude · open models)]
-    QA -. evaluates & attacks .-> APPS
-    ML -. LLM only where it helps .-> LLM
-
-    classDef app fill:#FDF1EC,stroke:#D97757,color:#222;
-    classDef infra fill:#EEF3FD,stroke:#326CE5,color:#222;
-    classDef qa fill:#EEF8EF,stroke:#0E8A16,color:#222;
-    classDef ml fill:#F3EEFB,stroke:#6E40C9,color:#222;
-    class DEMO,RAG,ARAG,GRAPH,AGENT,DAA,AIOPS,MEM,SAAS,STOCK app;
-    class GW,MCP,LIO infra;
-    class EVAL,GUARD,BENCH qa;
-    class FRAUD,RECS,FCST,FT ml;
-```
+<p align="center">
+  <img src="https://img.shields.io/badge/projects-20-D97757?style=flat-square" />
+  <img src="https://img.shields.io/badge/every%20repo-CI%20%2B%20eval%20gate-0E8A16?style=flat-square" />
+  <img src="https://img.shields.io/badge/runs%20in-Docker%20%C2%B7%20dev%20container%20%C2%B7%20Codespaces-326CE5?style=flat-square" />
+  <img src="https://img.shields.io/badge/docs-architecture%20%2B%20ADRs-6E40C9?style=flat-square" />
+</p>
 
 ---
 
