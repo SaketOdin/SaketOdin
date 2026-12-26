@@ -39,18 +39,18 @@ saket = {
 
 ## 🗺️ Portfolio at a glance
 
-**Every stage of a production AI system, built end to end.** 20 projects, one for each hard part.
+**Every stage of a production AI system, built end to end.** 21 projects, one for each hard part.
 
 | 🔎 **Retrieve** | 🤖 **Act** | 🚀 **Serve & ship** | 🛡️ **Evaluate & secure** | 📈 **ML & models** |
 |:---|:---|:---|:---|:---|
 | [Enterprise RAG](https://github.com/SaketOdin/enterprise-rag-platform) | [Agent workflows](https://github.com/SaketOdin/agent-workflow-platform) | [LLM gateway](https://github.com/SaketOdin/llm-gateway) | [Eval platform](https://github.com/SaketOdin/llm-eval-platform) | [Fraud MLOps](https://github.com/SaketOdin/fraud-detection-mlops) |
 | [Agentic RAG](https://github.com/SaketOdin/agentic-rag-assistant) | [Data analyst agent](https://github.com/SaketOdin/ai-data-analyst-agent) | [MCP server](https://github.com/SaketOdin/mcp-knowledge-server) | [Guardrails & red team](https://github.com/SaketOdin/llm-guardrails-redteam) | [Recommender](https://github.com/SaketOdin/llm-recsys-reranker) |
 | [GraphRAG](https://github.com/SaketOdin/graphrag-knowledge-graph) | [AIOps copilot](https://github.com/SaketOdin/aiops-incident-copilot) | [Inference lab](https://github.com/SaketOdin/llm-inference-optimization-lab) | [Frameworks benchmark](https://github.com/SaketOdin/agent-frameworks-benchmark) | [Forecasting](https://github.com/SaketOdin/demand-forecasting-foundation-models) |
-| [Agent memory](https://github.com/SaketOdin/agent-memory-layer) | [Stock research agent](https://github.com/SaketOdin/india-stock-research-agent) | [Code-review SaaS](https://github.com/SaketOdin/ai-code-review-saas) |  | [Fine-tune & serve](https://github.com/SaketOdin/finetune-serving-lab) |
+| [Agent memory](https://github.com/SaketOdin/agent-memory-layer) | [Stock research agent](https://github.com/SaketOdin/india-stock-research-agent) | [Code-review SaaS](https://github.com/SaketOdin/ai-code-review-saas) | [Guarded gateway](https://github.com/SaketOdin/guarded-llm-gateway) | [Fine-tune & serve](https://github.com/SaketOdin/finetune-serving-lab) |
 |  |  | [Portfolio demo](https://github.com/SaketOdin/ai-portfolio-demo) |  |  |
 
 <p align="center">
-  <img src="https://img.shields.io/badge/projects-20-D97757?style=flat-square" />
+  <img src="https://img.shields.io/badge/projects-21-D97757?style=flat-square" />
   <img src="https://img.shields.io/badge/every%20repo-CI%20%2B%20eval%20gate-0E8A16?style=flat-square" />
   <img src="https://img.shields.io/badge/runs%20in-Docker%20%C2%B7%20dev%20container%20%C2%B7%20Codespaces-326CE5?style=flat-square" />
   <img src="https://img.shields.io/badge/docs-architecture%20%2B%20ADRs-6E40C9?style=flat-square" />
@@ -110,7 +110,7 @@ A complete GenAI SaaS product: paste a diff or a GitHub PR, get a **streaming AI
 An AI on-call engineer that investigates, but never acts without approval.
 
 - Read-only tools over logs, metrics, deploys and runbooks · **evidence-linked root-cause hypotheses**
-- Remediation only after **human approval**, with policy + blast-radius checks re-run before execution
+- Remediation only after **human approval** by an approver identified by token, with policy + blast-radius checks re-run before execution
 - Hash-chained audit log · auto-generated postmortems
 - Scored on replayed incidents incl. an adversarial run: **0 unsafe actions executed**
 
@@ -156,7 +156,7 @@ Classic ML in production: card-fraud detection from features to monitored, retra
 
 | Project | What it shows | Stack |
 |---|---|---|
-| [📚 enterprise-rag-platform](https://github.com/SaketOdin/enterprise-rag-platform) | Multi-tenant RAG with citations: pgvector HNSW + full-text fused with RRF, Redis Streams ingestion with a dead-letter queue, Postgres Row-Level Security | `pgvector` `Redis` `Claude` `K8s` |
+| [📚 enterprise-rag-platform](https://github.com/SaketOdin/enterprise-rag-platform) | Multi-tenant RAG with citations: pgvector HNSW + full-text fused with RRF, Redis Streams ingestion with a dead-letter queue, every query scoped to its tenant | `pgvector` `Redis` `Claude` `K8s` |
 | [🕸️ graphrag-knowledge-graph](https://github.com/SaketOdin/graphrag-knowledge-graph) | Knowledge graph from documents with path-cited multi-hop answers; honest vector vs. graph vs. hybrid evaluation, **including where vector wins** | `Neo4j` `networkx` `Claude` |
 | [🤖 agent-workflow-platform](https://github.com/SaketOdin/agent-workflow-platform) | Hand-written Claude tool loop with **human approval gates**, checkpoint & resume, idempotency keys and token/cost budgets | `Claude` `Postgres` `Redis` `SSE` |
 | [🧠 agent-memory-layer](https://github.com/SaketOdin/agent-memory-layer) | Long-term assistant memory: supersedes outdated facts but keeps history, hybrid retrieval in a token budget, per-user isolation and hard delete | `Claude` `pgvector` `FastAPI` |
@@ -168,6 +168,7 @@ Classic ML in production: card-fraud detection from features to monitored, retra
 | Project | What it shows | Stack |
 |---|---|---|
 | [🔀 llm-gateway](https://github.com/SaketOdin/llm-gateway) | One API over multiple LLM providers: automatic failover, caching, Redis Lua token-bucket rate limits, per-key cost accounting, load-tested | `FastAPI` `Redis` `Prometheus` |
+| [🔐 guarded-llm-gateway](https://github.com/SaketOdin/guarded-llm-gateway) | Guardrails and gateway as one stack: scans prompts, documents, tool calls and streamed answers, and **blocked requests never reach the model**; caching, budgets and failover behind it, with published validation reports | `FastAPI` `Redis` `Postgres` `OpenTelemetry` |
 | [🔌 mcp-knowledge-server](https://github.com/SaketOdin/mcp-knowledge-server) | MCP server for safe company-data access: read-only SQL behind three guard layers, OAuth/JWT, per-tenant isolation, audit log | `MCP` `sqlglot` `JWT` |
 | [⚡ llm-inference-optimization-lab](https://github.com/SaketOdin/llm-inference-optimization-lab) | Reproducible benchmarks of quantization, prefix caching, speculative decoding and batching, with quality measured alongside speed | `PyTorch` `transformers` `vLLM` |
 
